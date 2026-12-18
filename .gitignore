@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.out
+*.exe
+*.sys
+*.pdf
+dumps/
+windows/dumps/
+re/
+.venv/

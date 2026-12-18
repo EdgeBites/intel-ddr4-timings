@@ -1,0 +1,17 @@
+[Unit]
+Description=intel-ddr4-timings: apply mapped DRAM timing profile
+Documentation=file:@PROJECT_DIR@/README.md
+After=sysinit.target local-fs.target
+ConditionPathExists=@PROJECT_DIR@/memtweak.py
+ConditionPathExists=@PROJECT_DIR@/profiles/windows-tune.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PROJECT_DIR@
+ExecStart=/usr/bin/python3 @PROJECT_DIR@/memtweak.py apply --yes
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
